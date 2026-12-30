@@ -55,14 +55,42 @@ Project-Preview-Markdown/
 
 ## 功能特性
 
-- ✅ Markdown 文件上传
-- ✅ 实时预览 Markdown 内容
-- ✅ 支持代码高亮（Highlight.js）
-- ✅ 支持 Mermaid 图表
-- ✅ 自动生成目录（TOC）
-- ✅ 文件管理（上传、删除、切换）
-- ✅ 响应式设计
-- ✅ Docker 部署支持
+- ✅ **两种启动模式分离**：保留原 Docker 部署模式，新增本地 Node.js 直接启动模式
+- ✅ **Web 界面直接切换本地预览目录**：在页面中直接粘贴文件夹路径、浏览本机磁盘与子目录、或从最近记录一键切换
+- ✅ 递归扫描子目录 Markdown 文件，左侧内置文件列表、搜索与标题目录（TOC）切换
+- ✅ 自动解析相对路径图片（PNG/SVG 等）与文档间相对 `.md` 跳转链接（支持浏览器前进/后退）
+- ✅ 外部本地目录默认只读预览防误删，可按需开启可写或一键回到默认上传库
+- ✅ 支持代码高亮（Highlight.js）、Mermaid 图表与文件上传管理
+
+## 启动方式（两种模式）
+
+### 方式一：本地模式直接启动（推荐，支持 Web 界面切换本地目录）
+
+无需 Docker，直接在本地启动服务后打开浏览器，点击左侧 **「切换预览目录」** 即可输入或浏览任意本地文件夹：
+
+```bash
+# Windows 脚本启动（免 Docker）
+cd\start-local.bat
+
+# 或通过 npm 命令启动
+npm run start:local
+
+# 指定端口并自动打开浏览器（可选）
+cd\start-local.bat -p 3001 --open
+```
+
+### 方式二：Docker 模式启动（保留原容器部署）
+
+```bash
+# Windows 脚本启动（Docker Compose）
+cd\start-docker.bat
+
+# 或通过 npm 命令启停
+npm run start:docker
+npm run stop:docker
+```
+
+> 说明：Docker 模式运行在容器隔离环境中，默认挂载 `backend/uploads`（也可通过 `MARKDOWN_DIR` 环境变量指定挂载目录）；若需在 Web 界面中随时切换宿主机任意本地文件夹，请使用 **本地模式** 启动。
 
 ## 技术栈
 

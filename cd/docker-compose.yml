@@ -7,11 +7,12 @@ services:
       dockerfile: cd/backend.Dockerfile
     container_name: markdown-preview
     ports:
-      - "3000:3000"
+      - "${PORT:-3000}:3000"
     volumes:
-      - ../backend/uploads:/app/uploads
+      - "${MARKDOWN_DIR:-../backend/uploads}:/app/uploads"
     environment:
       - NODE_ENV=production
       - PORT=3000
+      - HOST=0.0.0.0
+      - IN_DOCKER=true
     restart: unless-stopped
-

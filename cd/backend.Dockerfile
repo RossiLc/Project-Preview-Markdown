@@ -44,6 +44,8 @@ EXPOSE 3000
 # Set environment variables
 ENV NODE_ENV=production
 ENV PORT=3000
+ENV HOST=0.0.0.0
+ENV IN_DOCKER=true
 
 # Start the backend server
 CMD ["node", "src/index.js"]

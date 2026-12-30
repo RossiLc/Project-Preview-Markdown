@@ -1,0 +1,23 @@
+{
+  "name": "project-preview-markdown",
+  "version": "1.2.0",
+  "description": "Markdown local & online preview tool with Web UI directory browsing and Docker support",
+  "type": "module",
+  "main": "./bin/md-preview.js",
+  "bin": {
+    "md-preview": "./bin/md-preview.js"
+  },
+  "scripts": {
+    "start": "node ./bin/md-preview.js",
+    "start:local": "node ./bin/md-preview.js",
+    "start:docker": "docker-compose -f cd/docker-compose.yml up -d",
+    "stop:docker": "docker-compose -f cd/docker-compose.yml down",
+    "build": "npm --prefix frontend run build",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "license": "MIT"
+}

@@ -38,15 +38,17 @@
             <li
               v-else
               v-for="file in files"
-              :key="file.name"
+              :key="file.path"
               class="file-item"
               :class="{ active: isActive(file.path) }"
               @click="selectFile(file.path)"
             >
-              <span class="file-name" :title="file.name">{{ file.name }}</span>
+              <span class="file-name" :title="file.relativePath || file.name">
+                {{ file.relativePath || file.name }}
+              </span>
               <button
                 class="delete-btn"
-                @click.stop="deleteFile(file.name)"
+                @click.stop="deleteFile(file)"
               >
                 删除
               </button>
@@ -115,7 +117,8 @@ const uploadFileHandler = async (file) => {
     emit('close')
   } catch (error) {
     console.error('Upload failed:', error)
-    alert('上传失败: ' + error.message)
+    const msg = error.response?.data?.message || error.message
+    alert('上传失败: ' + msg)
   }
 }
 
@@ -124,19 +127,21 @@ const selectFile = (filePath) => {
   emit('close')
 }
 
-const deleteFile = async (filename) => {
-  if (!confirm(`确定要删除文件 "${filename}" 吗?`)) {
+const deleteFile = async (file) => {
+  const target = file.relativePath || file.name
+  if (!confirm(`确定要删除文件 "${target}" 吗?`)) {
     return
   }
 
   try {
-    await deleteFileApi(filename)
+    await deleteFileApi(target)
     alert('文件删除成功!')
-    emit('file-deleted', filename)
+    emit('file-deleted', file.path)
     await loadFiles()
   } catch (error) {
     console.error('Delete failed:', error)
-    alert('删除失败: ' + error.message)
+    const msg = error.response?.data?.message || error.message
+    alert('删除失败: ' + msg)
   }
 }
 
